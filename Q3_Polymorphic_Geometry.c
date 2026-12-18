@@ -24,54 +24,54 @@ float calculateProperty(void *shapePtr, int propertyType) {
     if (!shapePtr) return 0;
 
     /* The first field identifies the shape type */
-    int type = *(int *)shapePtr;
+            int type = *(int *)shapePtr;
+        
+            switch (type) {
+                case DOT: {
+        Dot *s = shapePtr;
 
-    switch (type) {
-        case DOT: {
-            Dot *s = shapePtr;
+        if (propertyType == DISTANCE)
+            return dist(0, 0, s->x, s->y);
 
-            if (propertyType == DISTANCE)
-                return dist(0, 0, s->x, s->y);
+        return 0;
+    }
 
-            return 0;
-        }
+    case LINE: {
+        Line *s = shapePtr;
 
-        case LINE: {
-            Line *s = shapePtr;
+if (propertyType == PERIMETER)
+    return dist(s->x1, s->y1, s->x2, s->y2);
 
-            if (propertyType == PERIMETER)
-                return dist(s->x1, s->y1, s->x2, s->y2);
-
-            if (propertyType == DISTANCE)
-                return dist(0, 0, s->x1, s->y1);
-
-            return 0;
-        }
-
-        case TRIANGLE: {
-            Triangle *s = shapePtr;
-
-            float a = dist(s->x1, s->y1, s->x2, s->y2);
-            float b = dist(s->x2, s->y2, s->x3, s->y3);
-            float c = dist(s->x3, s->y3, s->x1, s->y1);
-
-            if (propertyType == PERIMETER)
-                return a + b + c;
-
-            if (propertyType == AREA) {
-                float cross = (s->x2 - s->x1) * (s->y3 - s->y1) -
-                              (s->y2 - s->y1) * (s->x3 - s->x1);
-
-                return fabsf(cross) / 2.0f;
-            }
-
-            if (propertyType == DISTANCE)
-                return dist(0, 0, s->x1, s->y1);
+if (propertyType == DISTANCE)
+    return dist(0, 0, s->x1, s->y1);
 
             return 0;
         }
 
-        case SQUARE: {
+case TRIANGLE: {
+Triangle *s = shapePtr;
+
+float a = dist(s->x1, s->y1, s->x2, s->y2);
+float b = dist(s->x2, s->y2, s->x3, s->y3);
+float c = dist(s->x3, s->y3, s->x1, s->y1);
+
+if (propertyType == PERIMETER)
+    return a + b + c;
+
+if (propertyType == AREA) {
+    float cross = (s->x2 - s->x1) * (s->y3 - s->y1) -
+                  (s->y2 - s->y1) * (s->x3 - s->x1);
+
+    return fabsf(cross) / 2.0f;
+}
+
+if (propertyType == DISTANCE)
+    return dist(0, 0, s->x1, s->y1);
+
+return 0;
+}
+
+case SQUARE: {
             Square *s = shapePtr;
 
             if (propertyType == AREA)
@@ -83,25 +83,25 @@ float calculateProperty(void *shapePtr, int propertyType) {
             if (propertyType == DISTANCE)
                 return dist(0, 0, s->x, s->y);
 
-            return 0;
-        }
-
-        case RECTANGLE: {
-            Rectangle *s = shapePtr;
-
-            if (propertyType == AREA)
-                return s->width * s->height;
-
-            if (propertyType == PERIMETER)
-                return 2 * (s->width + s->height);
-
-            if (propertyType == DISTANCE)
-                return dist(0, 0, s->x, s->y);
-
-            return 0;
-        }
-
-        default:
+    return 0;
+                    }
+            
+            case RECTANGLE: {
+                Rectangle *s = shapePtr;
+            
+                if (propertyType == AREA)
+                    return s->width * s->height;
+            
+                if (propertyType == PERIMETER)
+                    return 2 * (s->width + s->height);
+            
+                if (propertyType == DISTANCE)
+                    return dist(0, 0, s->x, s->y);
+            
+                return 0;
+            }
+            
+                    default:
             return 0;
     }
 }
