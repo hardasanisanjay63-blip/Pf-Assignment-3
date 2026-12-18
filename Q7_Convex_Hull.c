@@ -25,41 +25,41 @@ float calculateProperty(void *shapePtr, int propertyType) {
 
     /* The first field identifies the shape type */
     int type = *(int *)shapePtr;
+            
+                switch (type) {
+                    case DOT: {
+                        Dot *s = shapePtr;
+            
+                        if (propertyType == DISTANCE)
+                            return dist(0, 0, s->x, s->y);
+            
+                        return 0;
+                    }
+            
+                    case LINE: {
+                        Line *s = shapePtr;
+            
+                        if (propertyType == PERIMETER)
+                            return dist(s->x1, s->y1, s->x2, s->y2);
+            
+                        if (propertyType == DISTANCE)
+                            return dist(0, 0, s->x1, s->y1);
+            
+                        return 0;
+                    }
 
-    switch (type) {
-        case DOT: {
-            Dot *s = shapePtr;
+case TRIANGLE: {
+    Triangle *s = shapePtr;
 
-            if (propertyType == DISTANCE)
-                return dist(0, 0, s->x, s->y);
+    float a = dist(s->x1, s->y1, s->x2, s->y2);
+    float b = dist(s->x2, s->y2, s->x3, s->y3);
+    float c = dist(s->x3, s->y3, s->x1, s->y1);
 
-            return 0;
-        }
+    if (propertyType == PERIMETER)
+        return a + b + c;
 
-        case LINE: {
-            Line *s = shapePtr;
-
-            if (propertyType == PERIMETER)
-                return dist(s->x1, s->y1, s->x2, s->y2);
-
-            if (propertyType == DISTANCE)
-                return dist(0, 0, s->x1, s->y1);
-
-            return 0;
-        }
-
-        case TRIANGLE: {
-            Triangle *s = shapePtr;
-
-            float a = dist(s->x1, s->y1, s->x2, s->y2);
-            float b = dist(s->x2, s->y2, s->x3, s->y3);
-            float c = dist(s->x3, s->y3, s->x1, s->y1);
-
-            if (propertyType == PERIMETER)
-                return a + b + c;
-
-            if (propertyType == AREA) {
-                float cross = (s->x2 - s->x1) * (s->y3 - s->y1) -
+    if (propertyType == AREA) {
+        float cross = (s->x2 - s->x1) * (s->y3 - s->y1) -
                               (s->y2 - s->y1) * (s->x3 - s->x1);
 
                 return fabsf(cross) / 2.0f;
