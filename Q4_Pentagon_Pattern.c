@@ -5,8 +5,7 @@
 /*
    Pentagon outline pattern:
    N is the number of points placed along each side (odd N >= 3).
-   Five equal sides form a regular pentagon. The center is the average
-   of the five vertices. A small grid is used to print the outline.
+   Five equal sides form a regular pentagon.
 */
 #define PI 3.14159265358979323846
 int main(void) {
